@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -E \"\\\\.\\(md|js|jsx|json|css\\)$\")",
+      "Read(//Users/ajitdhillon/Documents/**)",
+      "Read(//Users/ajitdhillon/**)",
+      "Bash(npm create *)",
+      "Read(//opt/homebrew/**)",
+      "Read(//usr/local/bin/**)",
+      "Bash(/opt/homebrew/bin/node --version)",
+      "Bash(brew list *)"
+    ]
+  }
+}

@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+/* ─── Base resets ─────────────────────────────────────────────── */
+*, *::before, *::after {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow-x: hidden;
+  background-color: #0d0d1a;
+  /* Smooth inertia scrolling on iOS */
+  -webkit-overflow-scrolling: touch;
+}
+
+body {
+  /* Prevent iOS bounce on body; let scrollable divs handle it */
+  overscroll-behavior: none;
+}
+
+/* ─── Safe area padding ───────────────────────────────────────── */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* ─── Screen entry fade ───────────────────────────────────────── */
+@keyframes screenFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.screen-enter {
+  animation: screenFade 0.18s ease-out forwards;
+}
+
+/* ─── Speech bubble entry ─────────────────────────────────────── */
+@keyframes speechBubbleIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.speech-bubble-enter {
+  animation: speechBubbleIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ─── Countdown progress bar ──────────────────────────────────── */
+@keyframes shrinkWidth {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
+
+.countdown-bar {
+  animation: shrinkWidth 3s linear forwards;
+}
+
+/* ─── Habit card completion pop ───────────────────────────────── */
+@keyframes habitPop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.07); }
+  72%  { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+.habit-pop {
+  animation: habitPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ─── Full Magic pulse on MagicStateCard ─────────────────────── */
+@keyframes magicPulse {
+  0%   { box-shadow: 0 0 0px rgba(139,92,246,0); }
+  50%  { box-shadow: 0 0 40px rgba(139,92,246,0.45); }
+  100% { box-shadow: 0 0 20px rgba(139,92,246,0.2); }
+}
+
+.full-magic-pulse {
+  animation: magicPulse 0.7s ease-out forwards;
+}
+
+/* ─── Orb earned pop ──────────────────────────────────────────── */
+@keyframes orbPop {
+  0%   { opacity: 0; transform: translateY(0) scale(0.7); }
+  40%  { opacity: 1; transform: translateY(-12px) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-24px) scale(1); }
+}
+
+.orb-pop {
+  animation: orbPop 1.6s ease-out forwards;
+}
+
+/* ─── Aura burst rings ────────────────────────────────────────── */
+@keyframes burstRing {
+  0%   { transform: scale(1);   opacity: 0.75; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+.burst-ring-1 {
+  animation: burstRing 0.85s cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+}
+.burst-ring-2 {
+  animation: burstRing 1.0s cubic-bezier(0.2, 0.8, 0.4, 1) 0.14s forwards;
+}
+.burst-ring-3 {
+  animation: burstRing 1.2s cubic-bezier(0.2, 0.8, 0.4, 1) 0.26s forwards;
+}
+
+/* ─── Aura burst particles ────────────────────────────────────── */
+@keyframes burstParticle {
+  0%   { opacity: 1;   transform: translateY(0px)   scale(1.3); }
+  60%  { opacity: 0.9; transform: translateY(-52px)  scale(0.9); }
+  100% { opacity: 0;   transform: translateY(-72px)  scale(0); }
+}
+
+.burst-particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px;
+  border-radius: 50%;
+  background: rgba(216, 180, 254, 0.95);
+  animation: burstParticle 1.1s ease-out forwards;
+}
+
+/* ─── Aura burst flash ────────────────────────────────────────── */
+@keyframes burstFlash {
+  0%   { opacity: 0; }
+  20%  { opacity: 0.35; }
+  100% { opacity: 0; }
+}
+
+.burst-flash {
+  animation: burstFlash 0.6s ease-out forwards;
+}
+
+/* ─── Day complete modal slide-up ─────────────────────────────── */
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(40px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+.modal-enter {
+  animation: modalSlideUp 0.35s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+}
+
+/* ─── Star twinkle ───────────────────────────────────────────── */
+@keyframes starTwinkle {
+  0%, 100% { opacity: var(--star-base-opacity, 0.4); transform: scale(1); }
+  50%       { opacity: calc(var(--star-base-opacity, 0.4) * 0.3); transform: scale(0.7); }
+}
+
+.star-twinkle {
+  animation: starTwinkle var(--star-duration, 3s) ease-in-out infinite;
+}
+
+/* ─── Welcome corner float ────────────────────────────────────── */
+@keyframes cornerFloat {
+  0%, 100% { transform: var(--corner-rotate) translateY(0px); }
+  50%       { transform: var(--corner-rotate) translateY(-6px); }
+}
+
+.corner-float {
+  animation: cornerFloat 4s ease-in-out infinite;
+}
+
+/* ─── prefers-reduced-motion ──────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
